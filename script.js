@@ -1,17 +1,17 @@
 // ========== Chat Preview Animation ==========
 document.addEventListener('DOMContentLoaded', () => {
-  // Respect reduced motion — show final state immediately
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.getElementById('typing-msg').style.display = 'none';
-    document.getElementById('ai-response').style.display = 'block';
-    return;
-  }
-
   const chatBody = document.getElementById('chat-body');
   const typingMsg = document.getElementById('typing-msg');
   const aiResponse = document.getElementById('ai-response');
 
   if (!chatBody || !typingMsg || !aiResponse) return;
+
+  // Respect reduced motion — show final state immediately, skip loop
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typingMsg.style.display = 'none';
+    aiResponse.style.display = 'block';
+    return;
+  }
 
   function startChatAnimation() {
     typingMsg.style.display = 'flex';
